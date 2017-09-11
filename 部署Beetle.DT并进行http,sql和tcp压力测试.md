@@ -27,5 +27,8 @@
 ```
 ### 管理工具
 当测试中心和节点都部署完成后，就可以使用管理工具登陆到测试中心进行测试用例的创建，文件上传，节点监控和测试运行等相关操作。
-
+打开管理工具后输入管理端的服务地址，然后连接进入管理端；进入后就可以创建测试目录和上传文件，在选择测试目录和运行节点后点击测试按钮就进行测试界面。
+![](https://raw.githubusercontent.com/wiki/IKende/Beetle.DT/beetledt_manager.png)
+在测试界面上可以选择相应的测试用例和填写相关测试配置信息，然后点击同步即可以把测试用例同步到所选择的节点上，然后就可以点击运行进行测试用例测试；在测试运行过程中下面的图表会显示当前不同时间段内测试请求响应的并发结果
+![](https://raw.githubusercontent.com/wiki/IKende/Beetle.DT/beetledt_runtest.png)
 ### HTTP,SQL和TCP测试
