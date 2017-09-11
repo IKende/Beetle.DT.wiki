@@ -2,4 +2,26 @@
 所以必须要进行相应的部署才能运行。接下来详解一下如果安装Beetle.DT并进行简单的HTTP，SQL和TCP相关压力测试。
 ### 运行环境要求
 现有版本的Beetle.DT只能运行在windows+.net 4.5的基础上（暂只支持Console模试运行）在功能完善后会进行win service服务和.net core版的扩展开发。工具运行主要部署两大应用服务（已编译在Public目录下）分别是：测试管理中心和测试运行节点，通过配置相关网络信息确保节点和中心有效地进行交互通讯。
-### 
+### 测试管理中心
+项目Beetle.DTCenter是测试管理中心的运行程度，中心需要配置两个服务地址分别是节点通讯端口和管理通讯端，对应端口是9091和9092;如果想修改服务地址和端则通过配置文件修改（Beetle.DTCenter.exe）
+```xml
+  <appSettings>
+    <!-- ... -->
+    <add key="server-host" value=""/>
+    <add key="server-port" value="9091"/>
+
+    <add key="manager-host" value=""/>
+    <add key="manager-port" value="9092"/>
+    <!-- ... -->
+  </appSettings>
+```
+### 节点服务
+项目Beetle.DTNode是测试节点服务，节点服务除了包括自身的服务外目录下还包括了Beetle.DTProcess；Beetle.DTProcess的主要用途是用于加载运行测试用例；Beetle.DTProcess并不需要配置任何信息，不过它必须存放在Beetle.DTNode对应的目录下。Beetle.DTNode主要是配置Beetle.DTCenter对应的server-host和server-port，确认节点能有效的指向对应的测试中心。
+``` xml
+  <appSettings>
+    <!-- ... -->
+    <add key="server-host" value="127.0.0.1"/>
+    <add key="server-port" value="9091"/>
+    <!-- ... -->
+  </appSettings>
+```
